@@ -66,69 +66,131 @@ a {
   margin: 0 auto;
 }
 
-/* Loader */
+/* Animated Robot Intro Loader & Post-Loader Choreographed Reveal */
+body.is-loading {
+  overflow: hidden;
+}
+
+body.is-loading .site-header {
+  opacity: 0;
+  transform: translateY(-18px);
+}
+
+body.is-loading .hero-copy > *,
+body.is-loading .hero-render {
+  opacity: 0;
+  transform: translateY(22px);
+}
+
+.site-header {
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.hero-copy > *,
+.hero-render {
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.is-ready .hero-copy > *:nth-child(1) { transition-delay: 0.05s; }
+body.is-ready .hero-copy > *:nth-child(2) { transition-delay: 0.14s; }
+body.is-ready .hero-copy > *:nth-child(3) { transition-delay: 0.22s; }
+body.is-ready .hero-copy > *:nth-child(4) { transition-delay: 0.30s; }
+body.is-ready .hero-copy > *:nth-child(5) { transition-delay: 0.38s; }
+body.is-ready .hero-copy > *:nth-child(6) { transition-delay: 0.45s; }
+body.is-ready .hero-render { transition-delay: 0.25s; }
+
 .loader {
   position: fixed;
   inset: 0;
-  background: var(--bg);
+  background: radial-gradient(circle at 50% 45%, #111827 0%, var(--bg) 68%);
   z-index: 2000;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: opacity 0.4s ease, visibility 0.4s ease;
+  transition: opacity 0.55s ease, transform 0.55s ease, visibility 0.55s ease;
 }
 
 .loader.hide {
   opacity: 0;
+  transform: translateY(-16px);
   visibility: hidden;
+  pointer-events: none;
 }
 
 .loader-stage {
   text-align: center;
+  padding: 24px;
 }
 
-.loader-mark {
-  width: 56px;
-  height: 56px;
-  margin: 0 auto 14px;
-  border-radius: 14px;
-  border: 1.5px solid var(--accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: "Space Grotesk", sans-serif;
-  font-weight: 700;
-  font-size: 1.3rem;
+.loader-robot {
   color: var(--accent);
+  margin: 0 auto 14px;
+  display: inline-block;
+  filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.28));
+  animation: botHover 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes botHover {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-7px); }
+}
+
+.bot-eye {
+  animation: botBlink 2.2s infinite;
+  transform-origin: center;
+}
+
+@keyframes botBlink {
+  0%, 44%, 52%, 100% { opacity: 1; }
+  48% { opacity: 0.15; }
+}
+
+.bot-pulse {
+  animation: antennaGlow 1s ease-in-out infinite alternate;
+}
+
+@keyframes antennaGlow {
+  from { opacity: 0.45; }
+  to { opacity: 1; }
 }
 
 .loader-name {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+
+.loader-role {
   font-family: "IBM Plex Mono", monospace;
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  margin-bottom: 14px;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--accent-2);
+  margin-bottom: 18px;
 }
 
 .loader-bar {
-  width: 140px;
-  height: 2px;
+  width: 210px;
+  height: 3px;
   background: var(--border);
-  margin: 0 auto;
+  margin: 0 auto 10px;
   overflow: hidden;
-  border-radius: 2px;
+  border-radius: 999px;
 }
 
 .loader-bar-fill {
-  width: 100%;
+  width: 0%;
   height: 100%;
-  background: var(--accent);
-  transform-origin: left;
-  animation: loadFill 0.65s ease forwards;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: width 0.08s linear;
 }
 
-@keyframes loadFill {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+.loader-pct {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 0.74rem;
+  color: var(--text-muted);
 }
 
 /* Header */

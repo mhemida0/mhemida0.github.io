@@ -10,22 +10,38 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-  <!-- Session Splash Loader -->
+<body class="is-loading">
+  <!-- Animated Mechatronics Robot Intro Loader -->
   <div id="loader" class="loader" role="status" aria-label="Loading portfolio">
     <div class="loader-stage">
-      <div class="loader-mark">MH</div>
+      <div class="loader-robot" aria-hidden="true">
+        <svg viewBox="0 0 120 120" width="96" height="96" fill="none">
+          <!-- Antenna -->
+          <line x1="60" y1="12" x2="60" y2="26" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="bot-stroke" />
+          <circle cx="60" cy="10" r="4" fill="var(--accent-2)" class="bot-pulse" />
+          <!-- Head -->
+          <rect x="26" y="26" width="68" height="48" rx="14" stroke="currentColor" stroke-width="3" class="bot-stroke" />
+          <!-- Visor -->
+          <rect x="36" y="38" width="48" height="22" rx="7" fill="rgba(56,189,248,0.12)" stroke="currentColor" stroke-width="2" />
+          <!-- Eyes -->
+          <circle cx="49" cy="49" r="4.5" fill="var(--accent)" class="bot-eye" />
+          <circle cx="71" cy="49" r="4.5" fill="var(--accent)" class="bot-eye" />
+          <!-- Ears / Sensors -->
+          <rect x="17" y="42" width="9" height="16" rx="3" stroke="currentColor" stroke-width="2.5" />
+          <rect x="94" y="42" width="9" height="16" rx="3" stroke="currentColor" stroke-width="2.5" />
+          <!-- Base / Chassis -->
+          <path d="M40 74 L40 84 M80 74 L80 84" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+          <rect x="30" y="84" width="60" height="16" rx="6" stroke="currentColor" stroke-width="2.8" class="bot-stroke" />
+          <circle cx="42" cy="104" r="5" stroke="var(--accent-2)" stroke-width="2.5" />
+          <circle cx="78" cy="104" r="5" stroke="var(--accent-2)" stroke-width="2.5" />
+        </svg>
+      </div>
       <p class="loader-name">Mohamed Ahmed Hemida</p>
-      <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+      <p class="loader-role">MECHATRONICS • EMBEDDED • ROBOTICS • SECURITY</p>
+      <div class="loader-bar"><div class="loader-bar-fill" id="loaderFill"></div></div>
+      <div class="loader-pct" id="loaderPct">0%</div>
     </div>
   </div>
-  <script>
-    try {
-      if (sessionStorage.getItem("mhSkipLoader") === "1") {
-        document.getElementById("loader").style.display = "none";
-      }
-    } catch (e) {}
-  </script>
 
   <!-- Back to Top Button -->
   <button id="backToTop" class="back-to-top" aria-label="Back to top">

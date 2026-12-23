@@ -1,13 +1,33 @@
-// Session Loader
-window.addEventListener("load", () => {
+// Animated Robot Intro Loader -> Choreographed Info Reveal
+(function runIntroLoader() {
   const loader = document.getElementById("loader");
-  if (loader && loader.style.display !== "none") {
-    setTimeout(() => {
-      loader.classList.add("hide");
-      try { sessionStorage.setItem("mhSkipLoader", "1"); } catch (e) {}
-    }, 550);
+  const fill = document.getElementById("loaderFill");
+  const pct = document.getElementById("loaderPct");
+  if (!loader) {
+    document.body.classList.remove("is-loading");
+    document.body.classList.add("is-ready");
+    return;
   }
-});
+
+  let progress = 0;
+  const interval = setInterval(() => {
+    progress += Math.floor(Math.random() * 14) + 8;
+    if (progress >= 100) {
+      progress = 100;
+      clearInterval(interval);
+      if (fill) fill.style.width = "100%";
+      if (pct) pct.textContent = "SYSTEM READY — 100%";
+      setTimeout(() => {
+        loader.classList.add("hide");
+        document.body.classList.remove("is-loading");
+        document.body.classList.add("is-ready");
+      }, 260);
+    } else {
+      if (fill) fill.style.width = progress + "%";
+      if (pct) pct.textContent = `BOOTING MECHATRONICS OS... ${progress}%`;
+    }
+  }, 85);
+})();
 
 // Theme Toggle (Defaults to Dark)
 const themeBtn = document.getElementById("themeToggle");
