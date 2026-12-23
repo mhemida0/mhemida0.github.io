@@ -1,17 +1,38 @@
-:root {
+:root,
+[data-theme="blueprint"] {
   --bg: #070b14;
   --bg-alt: #0b1120;
   --surface: #111827;
   --surface-hover: #172033;
   --border: rgba(148, 163, 184, 0.16);
-  --border-strong: rgba(56, 189, 248, 0.35);
+  --border-strong: rgba(56, 189, 248, 0.38);
   --text: #f1f5f9;
   --text-muted: #94a3b8;
   --accent: #38bdf8;
+  --accent-btn-end: #0284c7;
   --accent-2: #10b981;
   --accent-glow: rgba(56, 189, 248, 0.18);
+  --btn-text: #ffffff;
   --radius: 16px;
   --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="titanium"] {
+  --bg: #090a0c;
+  --bg-alt: #101216;
+  --surface: #15181e;
+  --surface-hover: #1c2028;
+  --border: rgba(245, 158, 11, 0.16);
+  --border-strong: rgba(245, 158, 11, 0.45);
+  --text: #fafaf9;
+  --text-muted: #a8a29e;
+  --accent: #f59e0b;
+  --accent-btn-end: #d97706;
+  --accent-2: #fb7185;
+  --accent-glow: rgba(245, 158, 11, 0.2);
+  --btn-text: #090a0c;
+  --radius: 12px;
+  --shadow: 0 24px 54px rgba(0, 0, 0, 0.5);
 }
 
 [data-theme="light"] {
@@ -20,12 +41,15 @@
   --surface: #ffffff;
   --surface-hover: #f8fafc;
   --border: rgba(15, 23, 42, 0.1);
-  --border-strong: rgba(2, 132, 199, 0.35);
+  --border-strong: rgba(37, 99, 235, 0.35);
   --text: #0f172a;
   --text-muted: #475569;
-  --accent: #0284c7;
+  --accent: #2563eb;
+  --accent-btn-end: #1d4ed8;
   --accent-2: #059669;
-  --accent-glow: rgba(2, 132, 199, 0.12);
+  --accent-glow: rgba(37, 99, 235, 0.14);
+  --btn-text: #ffffff;
+  --radius: 16px;
   --shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
 }
 
@@ -176,9 +200,41 @@ a {
   font-size: 0.86rem;
 }
 
+.theme-switcher {
+  display: inline-flex;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.theme-pill {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.theme-pill:hover {
+  color: var(--text);
+}
+
+.theme-pill.active {
+  background: var(--accent);
+  color: var(--btn-text);
+}
+
 .btn-primary {
-  background: linear-gradient(135deg, var(--accent), #0284c7);
-  color: #ffffff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-btn-end));
+  color: var(--btn-text);
   box-shadow: 0 8px 24px var(--accent-glow);
 }
 
@@ -465,7 +521,7 @@ a {
 .filter-btn:hover,
 .filter-btn.active {
   background: var(--accent);
-  color: #ffffff;
+  color: var(--btn-text);
   border-color: var(--accent);
 }
 

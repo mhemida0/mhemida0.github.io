@@ -146,16 +146,21 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
-// Theme Toggle
-const themeToggle = document.getElementById("themeToggle");
-const savedTheme = localStorage.getItem("theme") || "dark";
-document.documentElement.setAttribute("data-theme", savedTheme);
+// Theme Switcher (Blueprint / Titanium / Light)
+const themePills = document.querySelectorAll(".theme-pill");
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  localStorage.setItem("portfolio-theme", theme);
+  themePills.forEach((pill) => {
+    pill.classList.toggle("active", pill.dataset.setTheme === theme);
+  });
+}
 
-themeToggle.addEventListener("click", () => {
-  const current = document.documentElement.getAttribute("data-theme");
-  const next = current === "dark" ? "light" : "dark";
-  document.documentElement.setAttribute("data-theme", next);
-  localStorage.setItem("theme", next);
+const savedTheme = localStorage.getItem("portfolio-theme") || "titanium";
+applyTheme(savedTheme);
+
+themePills.forEach((pill) => {
+  pill.addEventListener("click", () => applyTheme(pill.dataset.setTheme));
 });
 
 // Mobile Menu

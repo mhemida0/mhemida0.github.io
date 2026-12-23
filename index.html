@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="titanium">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -28,19 +28,11 @@
         <a href="#contact">Contact</a>
       </nav>
       <div class="nav-actions">
-        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle Light/Dark Mode">
-          <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-        </button>
+        <div class="theme-switcher" role="group" aria-label="Choose portfolio theme">
+          <button class="theme-pill" data-set-theme="blueprint" title="Blueprint Dark Theme">Blueprint</button>
+          <button class="theme-pill active" data-set-theme="titanium" title="Titanium Amber Theme">Titanium</button>
+          <button class="theme-pill" data-set-theme="light" title="Minimal Editorial Light Theme">Light</button>
+        </div>
         <a href="assets/Mohamed_Ahmed_Hemida_CV.pdf" target="_blank" class="btn btn-sm btn-primary">Download CV</a>
         <button class="icon-btn mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -276,7 +268,7 @@
           <!-- Face Mask Detection -->
           <article class="project-card" data-category="vision">
             <div class="project-media">
-              <img src="assets/images/projects/face-mask-team.png" alt="Intelligent Real-Time Face Mask Detection System" loading="lazy" />
+              <img src="assets/images/projects/face-mask-ai.jpg" alt="Intelligent Real-Time Face Mask Detection System" loading="lazy" />
               <div class="badge-row"><span class="badge badge-cyan">Deep Learning &amp; CV</span></div>
             </div>
             <div class="project-body">
