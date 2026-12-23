@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohamed Ahmed Hemida — Split Sidebar Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a192f;
+      --surface: rgba(17, 34, 64, 0.72);
+      --surface-hover: rgba(30, 52, 92, 0.85);
+      --border: rgba(100, 255, 218, 0.14);
+      --text: #e2e8f0;
+      --muted: #8892b0;
+      --accent: #64ffda;
+      --accent-soft: rgba(100, 255, 218, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    .spotlight {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(600px at 50% 20%, rgba(29, 78, 216, 0.15), transparent 80%);
+    }
+    a { color: inherit; text-decoration: none; }
+
+    .layout {
+      position: relative;
+      z-index: 1;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      gap: 64px;
+    }
+
+    /* Sticky Left Column */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 64px 0 88px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .profile-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 24px rgba(100, 255, 218, 0.22);
+    }
+    .status {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+    .sidebar h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 2.5rem;
+      line-height: 1.1;
+      color: #f8fafc;
+      letter-spacing: -0.03em;
+    }
+    .sidebar .role {
+      font-size: 1.08rem;
+      font-weight: 500;
+      color: #ccd6f6;
+      margin-top: 8px;
+    }
+    .sidebar .bio {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 14px;
+      max-width: 34ch;
+    }
+    .side-nav {
+      margin-top: 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .side-nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: all 0.2s;
+    }
+    .side-nav a::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--muted);
+      transition: all 0.2s;
+    }
+    .side-nav a:hover, .side-nav a.active {
+      color: var(--accent);
+    }
+    .side-nav a:hover::before, .side-nav a.active::before {
+      width: 54px;
+      background: var(--accent);
+    }
+    .side-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .cv-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
+      font-weight: 500;
+      width: fit-content;
+      transition: all 0.2s;
+    }
+    .cv-btn:hover {
+      background: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+    .social-links {
+      display: flex;
+      gap: 18px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-family: "JetBrains Mono", monospace;
+    }
+    .social-links a:hover { color: var(--accent); }
+
+    /* Right Scrolling Content */
+    .content {
+      padding: 64px 0 120px;
+      display: flex;
+      flex-direction: column;
+      gap: 84px;
+    }
+    .sec-title {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.82rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .sec-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 14px;
+      font-size: 0.98rem;
+    }
+    .about-text strong { color: #f8fafc; }
+
+    /* Horizontal Project Rows */
+    .proj-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .proj-row {
+      display: grid;
+      grid-template-columns: 165px 1fr;
+      gap: 20px;
+      padding: 18px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      transition: all 0.22s ease;
+    }
+    .proj-row:hover {
+      background: var(--surface);
+      border-color: var(--border);
+      transform: translateX(4px);
+    }
+    .proj-thumb {
+      width: 100%;
+      height: 112px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .proj-thumb-code {
+      width: 100%;
+      height: 112px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #112240, #0d2a4a);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      text-align: center;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.74rem;
+      color: var(--accent);
+    }
+    .proj-info h3 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.08rem;
+      color: #f8fafc;
+      margin-bottom: 6px;
+    }
+    .proj-row:hover .proj-info h3 { color: var(--accent); }
+    .proj-info p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chips span {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* Experience List */
+    .exp-list { display: flex; flex-direction: column; gap: 18px; }
+    .exp-row {
+      display: grid;
+      grid-template-columns: 125px 1fr;
+      gap: 18px;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+    .exp-row:hover { background: var(--surface); border-color: var(--border); }
+    .exp-date {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      padding-top: 3px;
+    }
+    .exp-body h3 { font-size: 1rem; color: #f8fafc; margin-bottom: 5px; }
+    .exp-body p { font-size: 0.88rem; color: var(--muted); }
+
+    /* Certificates Grid */
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 14px;
+    }
+    .cert-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      text-align: left;
+      color: inherit;
+      padding: 0;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .cert-item:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .cert-item img { width: 100%; aspect-ratio: 16/11; object-fit: cover; display: block; }
+    .cert-item div { padding: 10px; }
+    .cert-item h4 { font-size: 0.8rem; color: #f8fafc; margin-bottom: 2px; }
+    .cert-item span { font-size: 0.72rem; color: var(--muted); }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.92);
+      display: none; align-items: center; justify-content: center; z-index: 999; padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 90vw; max-height: 82vh; border-radius: 10px; }
+    .lightbox-close {
+      position: absolute; top: 20px; right: 24px; width: 42px; height: 42px;
+      border-radius: 50%; border: 1px solid var(--accent); background: #0a192f;
+      color: #fff; font-size: 1.4rem; cursor: pointer;
+    }
+
+    /* Floating Layout Switcher */
+    .layout-dock {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(10, 15, 28, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(100, 255, 218, 0.35);
+      padding: 6px 8px;
+      border-radius: 999px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.75rem;
+    }
+    .layout-dock span { color: #94a3b8; padding: 0 8px; }
+    .layout-dock a {
+      padding: 6px 12px;
+      border-radius: 999px;
+      color: #cbd5e1;
+      transition: all 0.2s;
+    }
+    .layout-dock a:hover { color: #fff; background: rgba(255,255,255,0.08); }
+    .layout-dock a.active { background: #64ffda; color: #0a192f; font-weight: 600; }
+
+    @media (max-width: 960px) {
+      .layout { grid-template-columns: 1fr; gap: 36px; }
+      .sidebar { position: static; height: auto; padding: 40px 0 10px; gap: 24px; }
+      .side-nav { display: none; }
+      .proj-row, .exp-row { grid-template-columns: 1fr; }
+      .proj-thumb, .proj-thumb-code { height: 180px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="spotlight" id="spotlight"></div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div>
+        <div class="profile-row">
+          <img src="assets/images/profile.jpg" alt="Mohamed Ahmed Hemida" class="avatar" />
+          <span class="status">● Open to Roles</span>
+        </div>
+        <h1>Mohamed Ahmed Hemida</h1>
+        <div class="role">Mechatronics &amp; Embedded Systems Engineer</div>
+        <p class="bio">Building cross-disciplinary systems across Embedded Firmware, Industrial PLC Automation, Robotics, Computer Vision, and Cybersecurity.</p>
+
+        <nav class="side-nav">
+          <a href="#about" class="active">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#certificates">Certificates</a>
+        </nav>
+      </div>
+
+      <div class="side-bottom">
+        <a href="assets/Mohamed_Ahmed_Hemida_CV.pdf" target="_blank" class="cv-btn">↓ Download PDF CV</a>
+        <div class="social-links">
+          <a href="https://github.com/mhemida0" target="_blank">GitHub</a>
+          <a href="https://www.linkedin.com/in/mhemida0/" target="_blank">LinkedIn</a>
+          <a href="mailto:m.hemida.eng@gmail.com">Email</a>
+        </div>
+      </div>
+    </aside>
+
+    <main class="content">
+      <section id="about" class="about-text">
+        <div class="sec-title">01. About Me</div>
+        <p>I am a final-year <strong>Mechatronics Engineering</strong> student at <strong>Nahda University in Beni Suef</strong> (graduating Feb 2027), passionate about building real-world systems where hardware, firmware, automation, and security meet.</p>
+        <p>I completed a <strong>175-hour Embedded Systems Diploma at AMIT Learning (98% grade, accredited by the Egyptian Engineers Syndicate)</strong>, trained in <strong>Microcontrollers &amp; PLC at ERI</strong>, completed power plant field training at <strong>UEEPC</strong>, earned a <strong>SolidWorks Mechanical Design Diploma at INNOVATEX</strong>, and was selected for <strong>DEPI (MCIT)</strong> in Infrastructure &amp; Security (Vulnerability Analyst &amp; Penetration Tester).</p>
+        <p>Currently developing my graduation project, <strong>ReFilament</strong> — an automated desktop recycling machine converting post-consumer PET bottles into 1.75 mm 3D printing filament using SolidWorks, ESP32, and PID temperature control.</p>
+      </section>
+
+      <section id="projects">
+        <div class="sec-title">02. Featured Projects</div>
+        <div class="proj-list">
+          <a href="https://github.com/mhemida0/smart-solar-tracker-pay-per-charge" target="_blank" class="proj-row">
+            <img src="assets/images/projects/solar-tracker-me.jpg" alt="Smart Solar Tracker" class="proj-thumb" />
+            <div class="proj-info">
+              <h3>Smart Single-Axis Solar Tracker &amp; Pay-Per-Charge Station ↗</h3>
+              <p>Single-axis solar tracker with battery storage, bottom LED lamp, metered phone charging calculating Watts &amp; cost on I2C LCD, and 4-switch classic control panel.</p>
+              <div class="chips"><span>Arduino</span><span>Solar Tracking</span><span>Power Metering</span><span>Classic Control</span></div>
+            </div>
+          </a>
+
+          <div class="proj-row">
+            <div class="proj-thumb-code">ReFilament<br/>Graduation Project<br/>(In Progress)</div>
+            <div class="proj-info">
+              <h3>ReFilament — Automated Desktop PET-to-Filament Machine</h3>
+              <p>Converts post-consumer PET bottles into precision 1.75 mm 3D printing filament using SolidWorks mechanical design, ESP32 firmware, and closed-loop PID temperature control.</p>
+              <div class="chips"><span>SolidWorks</span><span>ESP32</span><span>PID Control</span><span>Mechatronics</span></div>
+            </div>
+          </div>
+
+          <a href="https://github.com/mhemida0/solar-panel-active-cooling" target="_blank" class="proj-row">
+            <img src="assets/images/projects/solar-cooling-back.jpg" alt="Active Solar Cooling" class="proj-thumb" />
+            <div class="proj-info">
+              <h3>Active Water-Cooling System for Solar Panels ↗</h3>
+              <p>Closed-loop copper-coil water heat exchanger mounted to a 30W PV panel with automated hysteresis pump control to reduce cell temperature and boost efficiency.</p>
+              <div class="chips"><span>Heat Transfer</span><span>Fluid Mechanics</span><span>PV Optimization</span><span>Arduino</span></div>
+            </div>
+          </a>
+
+          <a href="https://github.com/mhemida0/line-follower-robot" target="_blank" class="proj-row">
+            <img src="assets/images/projects/line-follower.jpg" alt="Line Follower Robot" class="proj-thumb" />
+            <div class="proj-info">
+              <h3>Autonomous PID Line Follower Robot ↗</h3>
+              <p>5-channel IR sensor array with closed-loop PID control and L298N differential PWM drive for smooth high-speed path tracking.</p>
+              <div class="chips"><span>PID Control</span><span>IR Sensors</span><span>L298N</span><span>Arduino C++</span></div>
+            </div>
+          </a>
+
+          <a href="https://github.com/mhemida0/fire-fighter-robot-car" target="_blank" class="proj-row">
+            <img src="assets/images/projects/fire-fighter.jpg" alt="Fire Fighter Robot" class="proj-thumb" />
+            <div class="proj-info">
+              <h3>Autonomous Fire Fighter Robot Car ↗</h3>
+              <p>4WD autonomous firefighting vehicle with 3-zone flame sensors, MQ-2 gas/smoke detection, relay water pump, and servo-sweeping nozzle.</p>
+              <div class="chips"><span>Flame &amp; Gas Sensors</span><span>Relay Control</span><span>Servo</span><span>Arduino</span></div>
+            </div>
+          </a>
+
+          <a href="https://github.com/mhemida0/face-mask-detection-system" target="_blank" class="proj-row">
+            <img src="assets/images/projects/face-mask-ai.jpg" alt="Face Mask Detection" class="proj-thumb" />
+            <div class="proj-info">
+              <h3>Intelligent Real-Time Face Mask Detection System ↗</h3>
+              <p>Real-time deep learning mask detector using MobileNetV2 transfer learning in TensorFlow/Keras, Haar Cascades, and full technical documentation.</p>
+              <div class="chips"><span>TensorFlow</span><span>MobileNetV2</span><span>OpenCV</span><span>Python</span></div>
+            </div>
+          </a>
+
+          <a href="https://github.com/mhemida0/sign-language-detector" target="_blank" class="proj-row">
+            <div class="proj-thumb-code">ASL CNN<br/>Sign Language<br/>Detector</div>
+            <div class="proj-info">
+              <h3>Real-Time Sign Language Detector (ASL) ↗</h3>
+              <p>Real-time hand gesture recognition combining cvzone/MediaPipe ROI cropping with a trained Keras CNN classifier.</p>
+              <div class="chips"><span>Keras CNN</span><span>cvzone</span><span>OpenCV</span><span>Python</span></div>
+            </div>
+          </a>
+
+          <a href="https://github.com/mhemida0/opencv-computer-vision-suite" target="_blank" class="proj-row">
+            <div class="proj-thumb-code">OpenCV Suite<br/>4 Real-Time<br/>Vision Apps</div>
+            <div class="proj-info">
+              <h3>OpenCV &amp; MediaPipe Computer Vision Suite ↗</h3>
+              <p>4 real-time apps: AI Virtual Mouse, 468-pt Face Mesh Tracker, Two-Hand Virtual Zoom Gesture, and RGB Channel Visualizer.</p>
+              <div class="chips"><span>OpenCV</span><span>MediaPipe</span><span>AutoPy</span><span>NumPy</span></div>
+            </div>
+          </a>
+
+          <div class="proj-row">
+            <img src="assets/images/projects/cnc-fablab.jpg" alt="CNC FabLab" class="proj-thumb" />
+            <div class="proj-info">
+              <h3>CNC, Laser Cutting &amp; 3D Printing Prototypes (Creativa)</h3>
+              <p>Precision laser-cut assemblies and 3D-printed prototypes fabricated at ITIDA / TIEC Creativa FabLab in Beni Suef.</p>
+              <div class="chips"><span>CNC</span><span>Laser Cutting</span><span>3D Printing</span><span>CAD/CAM</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience">
+        <div class="sec-title">03. Training &amp; Experience</div>
+        <div class="exp-list">
+          <div class="exp-row">
+            <div class="exp-date">2025 — PRESENT</div>
+            <div class="exp-body">
+              <h3>Infrastructure &amp; Security Trainee · DEPI (MCIT)</h3>
+              <p>Vulnerability Analyst &amp; Penetration Tester track — Linux, Burp Suite, TryHackMe, and Business English.</p>
+            </div>
+          </div>
+          <div class="exp-row">
+            <div class="exp-date">2025 · 175 HRS</div>
+            <div class="exp-body">
+              <h3>Embedded Systems Diploma (98%) · AMIT Learning</h3>
+              <p>Accredited by the Egyptian Engineers Syndicate — Embedded C, Data Structures, Interfacing Protocols, RTOS, Automotive Bus, and Embedded Linux.</p>
+            </div>
+          </div>
+          <div class="exp-row">
+            <div class="exp-date">2024 — 2025</div>
+            <div class="exp-body">
+              <h3>Industrial Automation, Power Plants &amp; CAD · ERI / UEEPC / INNOVATEX / Creativa</h3>
+              <p>PLC &amp; Microcontrollers at ERI, Steam/Combined-Cycle/Solar power plant training at UEEPC, SolidWorks Mechanical Design Diploma, and CNC FabLab training.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="certificates">
+        <div class="sec-title">04. Verified Certificates (11)</div>
+        <div class="certs-grid" id="certsGrid2"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="lightbox" id="lb2">
+    <button class="lightbox-close" id="lbClose2">×</button>
+    <img id="lbImg2" src="" alt="Certificate" />
+  </div>
+
+  <div class="layout-dock">
+    <span>Layout:</span>
+    <a href="index.html">1. Classic</a>
+    <a href="design-2.html" class="active">2. Split Sidebar</a>
+    <a href="design-3.html">3. Bento Studio</a>
+  </div>
+
+  <script>
+    // Cursor spotlight effect
+    const spot = document.getElementById("spotlight");
+    document.addEventListener("mousemove", (e) => {
+      spot.style.background = `radial-gradient(600px at ${e.clientX}px ${e.clientY}px, rgba(29, 78, 216, 0.16), transparent 80%)`;
+    });
+
+    const certs = [
+      ["Embedded Systems Diploma (98%)", "AMIT Learning", "assets/images/certificates/01-embedded-systems-diploma.png"],
+      ["Embedded Linux", "Embedded Track", "assets/images/certificates/02-embedded-linux.png"],
+      ["Microcontroller & PLC", "ERI", "assets/images/certificates/09-microcontroller-plc-eri.png"],
+      ["Mechanical Design (SolidWorks)", "INNOVATEX", "assets/images/certificates/10-mechanical-design-innovatex.png"],
+      ["CNC Engineers Training", "Creativa", "assets/images/certificates/08-cnc-creativa.png"],
+      ["Power Plants Training", "UEEPC", "assets/images/certificates/11-power-plants-ueepc.png"],
+      ["Java & Python Programming", "Certified", "assets/images/certificates/03-java-python.png"],
+      ["C++ Programming", "Certified", "assets/images/certificates/04-cpp-programming.png"],
+      ["DevOps Prerequisite", "Certified", "assets/images/certificates/05-devops-prerequisite.png"],
+      ["Git Basics for DevOps", "Certified", "assets/images/certificates/06-git-basics-devops.png"],
+      ["Business English", "DEPI", "assets/images/certificates/07-business-english-depi.png"],
+    ];
+    const grid = document.getElementById("certsGrid2");
+    const lb = document.getElementById("lb2");
+    const lbImg = document.getElementById("lbImg2");
+    certs.forEach(([title, org, src]) => {
+      const btn = document.createElement("button");
+      btn.className = "cert-item";
+      btn.innerHTML = `<img src="${src}" alt="${title}" loading="lazy"/><div><h4>${title}</h4><span>${org}</span></div>`;
+      btn.onclick = () => { lbImg.src = src; lb.classList.add("open"); };
+      grid.appendChild(btn);
+    });
+    document.getElementById("lbClose2").onclick = () => lb.classList.remove("open");
+    lb.onclick = (e) => { if (e.target === lb) lb.classList.remove("open"); };
+  </script>
+</body>
+</html>
