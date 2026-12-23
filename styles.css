@@ -1,23 +1,23 @@
 :root,
 [data-theme="dark"] {
-  --bg: #090c12;
-  --bg-alt: #0e131d;
-  --surface: #131926;
-  --surface-2: #1a2234;
-  --border: rgba(148, 163, 184, 0.16);
-  --border-hi: rgba(56, 189, 248, 0.45);
-  --text: #f3f6fb;
-  --text-muted: #9aa7bd;
+  --bg: #131a2a;
+  --bg-alt: #182135;
+  --surface: #1e2942;
+  --surface-2: #253352;
+  --border: rgba(148, 163, 184, 0.24);
+  --border-hi: rgba(56, 189, 248, 0.55);
+  --text: #f8fafc;
+  --text-muted: #b8c5db;
   --accent: #38bdf8;
   --accent-strong: #0284c7;
-  --accent-dim: rgba(56, 189, 248, 0.14);
-  --accent-2: #10b981;
-  --accent-warm: #f59e0b;
+  --accent-dim: rgba(56, 189, 248, 0.16);
+  --accent-2: #34d399;
+  --accent-warm: #fbbf24;
   --btn-fg: #ffffff;
-  --shadow: 0 22px 48px rgba(0, 0, 0, 0.5);
+  --shadow: 0 18px 42px rgba(7, 11, 20, 0.38);
   --canvas-stroke: #38bdf8;
-  --canvas-muted: #334155;
-  --canvas-node: #10b981;
+  --canvas-muted: #475569;
+  --canvas-node: #34d399;
 }
 
 [data-theme="light"] {
@@ -106,7 +106,7 @@ body.is-ready .hero-render { transition-delay: 0.25s; }
 .loader {
   position: fixed;
   inset: 0;
-  background: radial-gradient(circle at 50% 42%, #172033 0%, #0b0e14 68%);
+  background: radial-gradient(circle at 50% 42%, #243352 0%, #131a2a 70%);
   z-index: 2000;
   display: flex;
   align-items: center;
@@ -225,37 +225,24 @@ body.is-ready .hero-render { transition-delay: 0.25s; }
   white-space: nowrap;
 }
 
-.logo-mark {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  border: 1.5px solid var(--border-hi);
-  background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(245, 158, 11, 0.12));
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-family: "Space Grotesk", sans-serif;
-  font-weight: 700;
-  font-size: 0.86rem;
-  color: var(--accent);
-  transition: border-color 0.2s, transform 0.2s;
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.65);
 }
 
 .brand-name {
   font-family: "Space Grotesk", sans-serif;
   font-weight: 700;
-  font-size: 1rem;
+  font-size: 1.06rem;
   letter-spacing: -0.015em;
   color: var(--text);
 }
 
 .brand-name span {
   color: var(--accent);
-}
-
-.brand-lockup:hover .logo-mark {
-  border-color: var(--accent-warm);
-  transform: translateY(-1px);
 }
 
 .site-nav {
