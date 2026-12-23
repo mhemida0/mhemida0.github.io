@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohamed Ahmed Hemida — Swiss Editorial Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f6f5f0;
+      --ink: #111111;
+      --muted: #57534e;
+      --line: #d6d3cb;
+      --accent: #ea580c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+      padding-bottom: 110px;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1180px, 92%); margin: 0 auto; }
+
+    /* Top Editorial Header */
+    .masthead {
+      border-bottom: 1px solid var(--ink);
+      padding: 18px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .masthead-nav { display: flex; gap: 22px; }
+    .masthead-nav a:hover { color: var(--accent); }
+
+    /* Giant Editorial Hero */
+    .hero {
+      padding: 64px 0 56px;
+      border-bottom: 1px solid var(--ink);
+      display: grid;
+      grid-template-columns: 1.4fr 0.75fr;
+      gap: 48px;
+      align-items: end;
+    }
+    .kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: clamp(3rem, 6.8vw, 5.4rem);
+      line-height: 0.96;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+    .hero h1 em { font-style: italic; color: var(--accent); }
+    .hero-p { font-size: 1.04rem; color: var(--muted); max-width: 56ch; margin-bottom: 28px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .s-btn {
+      padding: 11px 22px;
+      border: 1px solid var(--ink);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: all 0.2s;
+    }
+    .s-btn-fill { background: var(--ink); color: var(--paper); }
+    .s-btn-fill:hover { background: var(--accent); border-color: var(--accent); }
+    .s-btn:hover { background: var(--ink); color: var(--paper); }
+
+    .portrait-frame {
+      border: 1px solid var(--ink);
+      padding: 10px;
+      background: #fff;
+    }
+    .portrait-frame img { width: 100%; aspect-ratio: 4/4.6; object-fit: cover; display: block; }
+    .portrait-cap {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+      padding-top: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Metrics Strip */
+    .strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--ink);
+    }
+    .strip-cell {
+      padding: 24px 18px;
+      border-right: 1px solid var(--line);
+    }
+    .strip-cell:last-child { border-right: none; }
+    .strip-num {
+      font-family: "Instrument Serif", serif;
+      font-size: 2.5rem;
+      line-height: 1;
+      color: var(--accent);
+    }
+    .strip-lbl { font-size: 0.82rem; color: var(--muted); margin-top: 6px; }
+
+    /* Section Header */
+    .sec-bar {
+      padding: 48px 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--ink);
+    }
+    .sec-bar h2 {
+      font-family: "Instrument Serif", serif;
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      font-weight: 400;
+    }
+    .sec-bar span { font-family: "JetBrains Mono", monospace; font-size: 0.78rem; color: var(--muted); }
+
+    /* Numbered Editorial Index Projects */
+    .index-row {
+      display: grid;
+      grid-template-columns: 64px 1.2fr 260px 110px;
+      gap: 24px;
+      align-items: center;
+      padding: 26px 0;
+      border-bottom: 1px solid var(--line);
+      transition: background 0.2s;
+    }
+    .index-row:hover { background: rgba(17, 17, 17, 0.03); }
+    .idx-num { font-family: "JetBrains Mono", monospace; font-size: 0.85rem; color: var(--accent); }
+    .idx-body h3 { font-family: "Instrument Serif", serif; font-size: 1.65rem; font-weight: 400; margin-bottom: 6px; }
+    .idx-body p { font-size: 0.9rem; color: var(--muted); margin-bottom: 8px; }
+    .idx-tags { font-family: "JetBrains Mono", monospace; font-size: 0.72rem; color: var(--ink); }
+    .idx-thumb { width: 100%; height: 145px; object-fit: cover; border: 1px solid var(--ink); display: block; }
+    .idx-thumb-txt {
+      width: 100%; height: 145px; border: 1px solid var(--ink); background: #111; color: #f6f5f0;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      padding: 14px; font-family: "JetBrains Mono", monospace; font-size: 0.74rem;
+    }
+    .idx-link {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      text-align: right;
+      color: var(--ink);
+    }
+    .idx-link:hover { color: var(--accent); text-decoration: underline; }
+
+    /* Certificates */
+    .certs {
+      padding-top: 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .c-item {
+      border: 1px solid var(--line);
+      background: #fff;
+      cursor: pointer;
+      padding: 8px;
+      text-align: left;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .c-item:hover { border-color: var(--ink); transform: translateY(-3px); }
+    .c-item img { width: 100%; aspect-ratio: 16/11; object-fit: cover; display: block; }
+    .c-item h4 { font-size: 0.82rem; margin-top: 8px; font-weight: 600; }
+    .c-item span { font-size: 0.74rem; color: var(--muted); }
+
+    .lightbox {
+      position: fixed; inset: 0; background: rgba(17, 17, 17, 0.92);
+      display: none; align-items: center; justify-content: center; z-index: 999; padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 90vw; max-height: 84vh; }
+    .lb-x {
+      position: absolute; top: 20px; right: 24px; width: 42px; height: 42px;
+      border-radius: 50%; border: 1px solid #fff; background: #111; color: #fff; font-size: 1.4rem; cursor: pointer;
+    }
+
+    /* Layout Dock */
+    .layout-dock {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 900;
+      display: flex; align-items: center; gap: 4px;
+      background: rgba(17, 17, 17, 0.94); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.2); padding: 6px 8px; border-radius: 999px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.35); font-family: "JetBrains Mono", monospace; font-size: 0.72rem;
+    }
+    .layout-dock span { color: #a8a29e; padding: 0 6px; }
+    .layout-dock a { padding: 5px 10px; border-radius: 999px; color: #e7e5e4; white-space: nowrap; }
+    .layout-dock a:hover { background: rgba(255,255,255,0.1); }
+    .layout-dock a.active { background: var(--accent); color: #fff; font-weight: 700; }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; }
+      .strip { grid-template-columns: repeat(2, 1fr); }
+      .index-row { grid-template-columns: 1fr; gap: 12px; }
+      .idx-link { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="masthead">
+      <div><strong>Mohamed Ahmed Hemida</strong> — Mechatronics Eng.</div>
+      <nav class="masthead-nav">
+        <a href="#work">Selected Work</a>
+        <a href="#certs">Certificates</a>
+        <a href="assets/Mohamed_Ahmed_Hemida_CV.pdf" target="_blank">Resume PDF</a>
+        <a href="https://github.com/mhemida0" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/mhemida0/" target="_blank">LinkedIn</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="kicker">Beni Suef, Egypt • Class of Feb 2027 • Open to Engineering Roles</div>
+        <h1>Engineering systems where <em>hardware</em>, firmware &amp; security meet.</h1>
+        <p class="hero-p">
+          Final-year Mechatronics Engineering student at Nahda University. Combining AMIT Embedded Systems (98%), Industrial PLC (ERI), SolidWorks CAD (INNOVATEX), Real-Time Computer Vision, and Cybersecurity (DEPI — MCIT).
+        </p>
+        <div class="hero-actions">
+          <a href="assets/Mohamed_Ahmed_Hemida_CV.pdf" target="_blank" class="s-btn s-btn-fill">Download CV (PDF)</a>
+          <a href="mailto:m.hemida.eng@gmail.com" class="s-btn">m.hemida.eng@gmail.com</a>
+          <a href="https://github.com/mhemida0" target="_blank" class="s-btn">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="portrait-frame">
+        <img src="assets/images/profile.jpg" alt="Mohamed Ahmed Hemida" />
+        <div class="portrait-cap"><span>FIG. 01 — PORTRAIT</span><span>MHEMIDA0</span></div>
+      </div>
+    </section>
+
+    <section class="strip">
+      <div class="strip-cell"><div class="strip-num">98%</div><div class="strip-lbl">AMIT Embedded Systems Diploma (175h)</div></div>
+      <div class="strip-cell"><div class="strip-num">11</div><div class="strip-lbl">Verified Engineering &amp; Tech Certificates</div></div>
+      <div class="strip-cell"><div class="strip-num">10+</div><div class="strip-lbl">Hardware, Robotics &amp; AI Builds</div></div>
+      <div class="strip-cell"><div class="strip-num">DEPI</div><div class="strip-lbl">MCIT Infrastructure &amp; Security Track</div></div>
+    </section>
+
+    <div id="work" class="sec-bar">
+      <h2>Selected Projects</h2>
+      <span>INDEX 01 — 08</span>
+    </div>
+
+    <section>
+      <div class="index-row">
+        <div class="idx-num">01</div>
+        <div class="idx-body">
+          <h3>Smart Single-Axis Solar Tracker &amp; Pay-Per-Charge Station</h3>
+          <p>Single-axis solar tracking station with battery storage, lower LED lamp, live wattage/billing calculation on I2C LCD, and 4-switch classic control panel.</p>
+          <div class="idx-tags">ARDUINO • SOLAR TRACKING • POWER METERING • CLASSIC CONTROL</div>
+        </div>
+        <img src="assets/images/projects/solar-tracker-me.jpg" alt="Solar Tracker" class="idx-thumb" />
+        <a href="https://github.com/mhemida0/smart-solar-tracker-pay-per-charge" target="_blank" class="idx-link">GitHub ↗</a>
+      </div>
+
+      <div class="index-row">
+        <div class="idx-num">02</div>
+        <div class="idx-body">
+          <h3>ReFilament — Automated PET-to-Filament Machine (Graduation Project)</h3>
+          <p>Desktop recycling extruder converting post-consumer PET bottles into precision 1.75 mm 3D printing filament using SolidWorks, ESP32, and PID thermal control.</p>
+          <div class="idx-tags">SOLIDWORKS • ESP32 • PID CONTROL • IN PROGRESS</div>
+        </div>
+        <div class="idx-thumb-txt">GRADUATION PROJECT<br/>ReFilament (2026–2027)</div>
+        <span class="idx-link">In Progress</span>
+      </div>
+
+      <div class="index-row">
+        <div class="idx-num">03</div>
+        <div class="idx-body">
+          <h3>Active Water-Cooling System for Solar Panels</h3>
+          <p>Closed-loop copper-coil heat exchanger mounted to a 30W PV panel with automated hysteresis pump control to lower cell temperature.</p>
+          <div class="idx-tags">HEAT TRANSFER • FLUID MECHANICS • ARDUINO</div>
+        </div>
+        <img src="assets/images/projects/solar-cooling-back.jpg" alt="Solar Cooling" class="idx-thumb" />
+        <a href="https://github.com/mhemida0/solar-panel-active-cooling" target="_blank" class="idx-link">GitHub ↗</a>
+      </div>
+
+      <div class="index-row">
+        <div class="idx-num">04</div>
+        <div class="idx-body">
+          <h3>Autonomous PID Line Follower Robot</h3>
+          <p>5-channel IR reflectance array with closed-loop PID steering and L298N differential PWM motor control.</p>
+          <div class="idx-tags">PID CONTROL • IR SENSORS • L298N • ARDUINO</div>
+        </div>
+        <img src="assets/images/projects/line-follower.jpg" alt="Line Follower" class="idx-thumb" />
+        <a href="https://github.com/mhemida0/line-follower-robot" target="_blank" class="idx-link">GitHub ↗</a>
+      </div>
+
+      <div class="index-row">
+        <div class="idx-num">05</div>
+        <div class="idx-body">
+          <h3>Autonomous Fire Fighter Robot Car</h3>
+          <p>4WD firefighting vehicle with 3-zone IR flame sensors, MQ-2 gas detection, relay pump, and servo-sweeping water nozzle.</p>
+          <div class="idx-tags">FLAME &amp; GAS SENSORS • RELAYS • SERVO</div>
+        </div>
+        <img src="assets/images/projects/fire-fighter.jpg" alt="Fire Fighter" class="idx-thumb" />
+        <a href="https://github.com/mhemida0/fire-fighter-robot-car" target="_blank" class="idx-link">GitHub ↗</a>
+      </div>
+
+      <div class="index-row">
+        <div class="idx-num">06</div>
+        <div class="idx-body">
+          <h3>Intelligent Real-Time Face Mask Detection System</h3>
+          <p>MobileNetV2 transfer learning in TensorFlow/Keras paired with OpenCV Haar Cascades, complete report, and live webcam inference.</p>
+          <div class="idx-tags">TENSORFLOW • MOBILENETV2 • OPENCV • PYTHON</div>
+        </div>
+        <img src="assets/images/projects/face-mask-ai.jpg" alt="Face Mask Detection" class="idx-thumb" />
+        <a href="https://github.com/mhemida0/face-mask-detection-system" target="_blank" class="idx-link">GitHub ↗</a>
+      </div>
+
+      <div class="index-row">
+        <div class="idx-num">07</div>
+        <div class="idx-body">
+          <h3>Sign Language Detector &amp; OpenCV Vision Suite</h3>
+          <p>Keras CNN ASL recognizer + AI Virtual Mouse, 468-pt Face Mesh Tracker, Two-Hand Virtual Zoom, and RGB Channel Visualizer.</p>
+          <div class="idx-tags">OPENCV • MEDIAPIPE • KERAS CNN • CVZONE</div>
+        </div>
+        <div class="idx-thumb-txt">5 REAL-TIME<br/>COMPUTER VISION APPS</div>
+        <a href="https://github.com/mhemida0/opencv-computer-vision-suite" target="_blank" class="idx-link">GitHub ↗</a>
+      </div>
+
+      <div class="index-row">
+        <div class="idx-num">08</div>
+        <div class="idx-body">
+          <h3>CNC, Laser Cutting &amp; 3D Printing Prototypes (Creativa)</h3>
+          <p>Precision laser-cut assemblies and 3D-printed mechanical parts fabricated at ITIDA / TIEC Creativa FabLab in Beni Suef.</p>
+          <div class="idx-tags">CNC MACHINING • LASER CUTTING • 3D PRINTING</div>
+        </div>
+        <img src="assets/images/projects/cnc-fablab.jpg" alt="CNC FabLab" class="idx-thumb" />
+        <span class="idx-link">FabLab</span>
+      </div>
+    </section>
+
+    <div id="certs" class="sec-bar">
+      <h2>Verified Certificates</h2>
+      <span>11 CREDENTIALS</span>
+    </div>
+    <section class="certs" id="certs5"></section>
+  </div>
+
+  <div class="lightbox" id="lb5">
+    <button class="lb-x" id="lbX5">×</button>
+    <img id="lbImg5" src="" alt="Certificate" />
+  </div>
+
+  <div class="layout-dock">
+    <span>Designs:</span>
+    <a href="index.html">1</a>
+    <a href="design-2.html">2. Split</a>
+    <a href="design-3.html">3. Bento</a>
+    <a href="design-4.html">4. Terminal</a>
+    <a href="design-5.html" class="active">5. Swiss</a>
+    <a href="design-6.html">6. Aurora</a>
+  </div>
+
+  <script>
+    const certs = [
+      ["Embedded Systems Diploma (98%)", "AMIT Learning", "assets/images/certificates/01-embedded-systems-diploma.png"],
+      ["Embedded Linux", "Embedded Track", "assets/images/certificates/02-embedded-linux.png"],
+      ["Microcontroller & PLC", "ERI", "assets/images/certificates/09-microcontroller-plc-eri.png"],
+      ["Mechanical Design (SolidWorks)", "INNOVATEX", "assets/images/certificates/10-mechanical-design-innovatex.png"],
+      ["CNC Engineers Training", "Creativa", "assets/images/certificates/08-cnc-creativa.png"],
+      ["Power Plants Training", "UEEPC", "assets/images/certificates/11-power-plants-ueepc.png"],
+      ["Java & Python Programming", "Certified", "assets/images/certificates/03-java-python.png"],
+      ["C++ Programming", "Certified", "assets/images/certificates/04-cpp-programming.png"],
+      ["DevOps Prerequisite", "Certified", "assets/images/certificates/05-devops-prerequisite.png"],
+      ["Git Basics for DevOps", "Certified", "assets/images/certificates/06-git-basics-devops.png"],
+      ["Business English", "DEPI", "assets/images/certificates/07-business-english-depi.png"],
+    ];
+    const g = document.getElementById("certs5");
+    const lb = document.getElementById("lb5");
+    const lbImg = document.getElementById("lbImg5");
+    certs.forEach(([t, o, s]) => {
+      const b = document.createElement("button");
+      b.className = "c-item";
+      b.innerHTML = `<img src="${s}" alt="${t}" loading="lazy"/><h4>${t}</h4><span>${o}</span>`;
+      b.onclick = () => { lbImg.src = s; lb.classList.add("open"); };
+      g.appendChild(b);
+    });
+    document.getElementById("lbX5").onclick = () => lb.classList.remove("open");
+    lb.onclick = (e) => { if (e.target === lb) lb.classList.remove("open"); };
+  </script>
+</body>
+</html>
